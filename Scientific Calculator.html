@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+    background:#0f172a;
+}
+
+.calculator{
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+
+.btn{
+    transition:all 0.2s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.btn:active{
+    transform:scale(0.95);
+}
+</style>
+</head>
+
+<body class="flex justify-center items-center min-h-screen p-4">
+
+<div class="calculator bg-slate-900 rounded-2xl p-5 w-full max-w-lg">
+
+    <!-- Display -->
+    <div class="mb-4">
+        <input
+            type="text"
+            id="display"
+            class="w-full h-20 text-right text-3xl bg-slate-800 text-white rounded-xl px-4 outline-none"
+            readonly>
+    </div>
+
+    <!-- Degree/Radian -->
+    <div class="flex justify-between mb-3">
+        <button id="angleMode"
+            class="bg-orange-500 text-white px-4 py-2 rounded-lg">
+            DEG
+        </button>
+
+        <div class="text-gray-300 text-sm flex items-center">
+            Keyboard Supported
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="grid grid-cols-5 gap-2">
+
+        <!-- Row 1 -->
+        <button class="btn bg-red-600 text-white p-3 rounded" onclick="clearDisplay()">AC</button>
+        <button class="btn bg-yellow-600 text-white p-3 rounded" onclick="backspace()">⌫</button>
+        <button class="btn bg-blue-600 text-white p-3 rounded" onclick="append('(')">(</button>
+        <button class="btn bg-blue-600 text-white p-3 rounded" onclick="append(')')">)</button>
+        <button class="btn bg-green-600 text-white p-3 rounded" onclick="calculate()">=</button>
+
+        <!-- Row 2 -->
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="appendFunction('sin(')">sin</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="appendFunction('cos(')">cos</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="appendFunction('tan(')">tan</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="appendFunction('asin(')">asin</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="appendFunction('acos(')">acos</button>
+
+        <!-- Row 3 -->
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="appendFunction('atan(')">atan</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="appendFunction('log(')">log</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="appendFunction('ln(')">ln</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="appendFunction('sqrt(')">√</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="append('^')">xʸ</button>
+
+        <!-- Row 4 -->
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('7')">7</button>
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('8')">8</button>
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('9')">9</button>
+        <button class="btn bg-orange-600 text-white p-3 rounded" onclick="append('/')">÷</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="append('pi')">π</button>
+
+        <!-- Row 5 -->
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('4')">4</button>
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('5')">5</button>
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('6')">6</button>
+        <button class="btn bg-orange-600 text-white p-3 rounded" onclick="append('*')">×</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="append('e')">e</button>
+
+        <!-- Row 6 -->
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('1')">1</button>
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('2')">2</button>
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('3')">3</button>
+        <button class="btn bg-orange-600 text-white p-3 rounded" onclick="append('-')">−</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="factorial()">n!</button>
+
+        <!-- Row 7 -->
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('0')">0</button>
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('.')">.</button>
+        <button class="btn bg-slate-700 text-white p-3 rounded" onclick="append('%')">%</button>
+        <button class="btn bg-orange-600 text-white p-3 rounded" onclick="append('+')">+</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="square()">x²</button>
+
+        <!-- Row 8 -->
+        <button class="btn bg-indigo-700 text-white p-3 rounded" onclick="memoryClear()">MC</button>
+        <button class="btn bg-indigo-700 text-white p-3 rounded" onclick="memoryRecall()">MR</button>
+        <button class="btn bg-indigo-700 text-white p-3 rounded" onclick="memoryAdd()">M+</button>
+        <button class="btn bg-indigo-700 text-white p-3 rounded" onclick="memorySubtract()">M-</button>
+        <button class="btn bg-purple-700 text-white p-3 rounded" onclick="cube()">x³</button>
+
+    </div>
+</div>
+
+<script>
+
+const display = document.getElementById("display");
+const angleModeBtn = document.getElementById("angleMode");
+
+let memory = 0;
+let degreeMode = true;
+
+function append(value){
+    display.value += value;
+}
+
+function appendFunction(func){
+    display.value += func;
+}
+
+function clearDisplay(){
+    display.value = "";
+}
+
+function backspace(){
+    display.value = display.value.slice(0,-1);
+}
+
+angleModeBtn.addEventListener("click",()=>{
+
+    degreeMode = !degreeMode;
+
+    angleModeBtn.textContent =
+        degreeMode ? "DEG" : "RAD";
+});
+
+function square(){
+    display.value += "^2";
+}
+
+function cube(){
+    display.value += "^3";
+}
+
+function factorial(){
+
+    try{
+        let n = parseInt(display.value);
+
+        if(isNaN(n) || n < 0){
+            display.value = "Error";
+            return;
+        }
+
+        let result = 1;
+
+        for(let i=2;i<=n;i++){
+            result *= i;
+        }
+
+        display.value = result;
+
+    }catch{
+        display.value = "Error";
+    }
+}
+
+function calculate(){
+
+    try{
+
+        let exp = display.value;
+
+        exp = exp.replace(/pi/g, Math.PI);
+        exp = exp.replace(/\be\b/g, Math.E);
+
+        exp = exp.replace(/\^/g,"**");
+
+        exp = exp.replace(/sqrt\(/g,"Math.sqrt(");
+
+        exp = exp.replace(/log\(/g,"Math.log10(");
+
+        exp = exp.replace(/ln\(/g,"Math.log(");
+
+        exp = exp.replace(/sin\((.*?)\)/g,
+        (_,x)=>
+        `Math.sin(${degreeMode?`(${x})*Math.PI/180`:x})`);
+
+        exp = exp.replace(/cos\((.*?)\)/g,
+        (_,x)=>
+        `Math.cos(${degreeMode?`(${x})*Math.PI/180`:x})`);
+
+        exp = exp.replace(/tan\((.*?)\)/g,
+        (_,x)=>
+        `Math.tan(${degreeMode?`(${x})*Math.PI/180`:x})`);
+
+        exp = exp.replace(/asin\((.*?)\)/g,
+        (_,x)=>
+        degreeMode
+        ? `(Math.asin(${x})*180/Math.PI)`
+        : `Math.asin(${x})`);
+
+        exp = exp.replace(/acos\((.*?)\)/g,
+        (_,x)=>
+        degreeMode
+        ? `(Math.acos(${x})*180/Math.PI)`
+        : `Math.acos(${x})`);
+
+        exp = exp.replace(/atan\((.*?)\)/g,
+        (_,x)=>
+        degreeMode
+        ? `(Math.atan(${x})*180/Math.PI)`
+        : `Math.atan(${x})`);
+
+        const result = Function(
+            '"use strict"; return (' + exp + ')'
+        )();
+
+        display.value = result;
+
+    }catch{
+        display.value = "Error";
+    }
+}
+
+function memoryClear(){
+    memory = 0;
+}
+
+function memoryRecall(){
+    display.value += memory;
+}
+
+function memoryAdd(){
+
+    let val = parseFloat(display.value);
+
+    if(!isNaN(val)){
+        memory += val;
+    }
+}
+
+function memorySubtract(){
+
+    let val = parseFloat(display.value);
+
+    if(!isNaN(val)){
+        memory -= val;
+    }
+}
+
+/* Keyboard Support */
+
+document.addEventListener("keydown",(e)=>{
+
+    const key = e.key;
+
+    if(
+        "0123456789+-*/().%".includes(key)
+    ){
+        display.value += key;
+    }
+
+    else if(key==="Enter"){
+        e.preventDefault();
+        calculate();
+    }
+
+    else if(key==="Backspace"){
+        backspace();
+    }
+
+    else if(key==="Delete"){
+        clearDisplay();
+    }
+
+    else if(key==="^"){
+        append("^");
+    }
+});
+
+</script>
+
+</body>
+</html>
